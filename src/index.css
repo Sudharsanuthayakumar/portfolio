@@ -1123,28 +1123,27 @@ body {
   }
 
   .badge-pos-1 {
-    top: -12px;
-    left: -14px;
+    top: -16px;
+    left: -12px;
   }
 
   .badge-pos-2 {
-    top: -8px;
+    top: -14px;
     right: -8px;
   }
 
   .badge-pos-3 {
-    top: 22%;
-    left: -20px;
+    top: 48%;
+    left: -28px;
   }
 
   .badge-pos-4 {
-    top: 56%;
-    right: -10px;
+    display: none !important;
   }
 
   .badge-pos-5 {
-    bottom: -12px;
-    left: -12px;
+    bottom: -14px;
+    left: -10px;
   }
 
   .badge-pos-6 {
@@ -1160,27 +1159,26 @@ body {
     }
 
     .badge-pos-1 {
-      top: -10px;
+      top: -14px;
       left: -10px;
     }
 
     .badge-pos-2 {
-      top: -6px;
+      top: -12px;
       right: -6px;
     }
 
     .badge-pos-3 {
-      top: 20%;
-      left: -14px;
+      top: 48%;
+      left: -24px;
     }
 
     .badge-pos-4 {
-      top: 56%;
-      right: -6px;
+      display: none !important;
     }
 
     .badge-pos-5 {
-      bottom: -10px;
+      bottom: -12px;
       left: -8px;
     }
 
@@ -2158,11 +2156,12 @@ body {
     -webkit-touch-callout: none !important;
     user-select: none;
     -webkit-user-select: none;
-    perspective: 1200px;
-    -webkit-perspective: 1200px;
+    perspective: 1000px;
+    -webkit-perspective: 1000px;
     perspective-origin: 50% 50%;
     -webkit-perspective-origin: 50% 50%;
     background: transparent !important;
+    touch-action: manipulation;
   }
 
   .skills-wall-grid.animate-in .skill-flip-card:hover,
@@ -2183,8 +2182,8 @@ body {
     -webkit-transform-style: preserve-3d !important;
     transform-origin: 50% 50%;
     -webkit-transform-origin: 50% 50%;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
-    -webkit-transition: -webkit-transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    -webkit-transition: -webkit-transform 0.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
     will-change: transform;
     -webkit-tap-highlight-color: transparent !important;
   }
@@ -2210,6 +2209,7 @@ body {
     -webkit-tap-highlight-color: transparent !important;
     background-color: #ffffff;
     transition: box-shadow 300ms ease, border-color 300ms ease, background 300ms ease !important;
+    will-change: transform;
   }
 
   .skill-flip-card-front,
