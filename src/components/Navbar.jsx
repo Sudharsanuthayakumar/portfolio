@@ -26,21 +26,6 @@ const Navbar = ({ activeSection }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
-  useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-      if (lenis) lenis.stop();
-    } else {
-      document.body.style.overflow = 'unset';
-      if (lenis) lenis.start();
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-      if (lenis) lenis.start();
-    };
-  }, [mobileMenuOpen, lenis]);
-
   const navItems = [
     { id: 'about', label: 'ABOUT' },
     { id: 'skills', label: 'SKILLS' },
@@ -115,28 +100,31 @@ const Navbar = ({ activeSection }) => {
           {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
 
-        {/* Mobile Fullscreen Navigation Overlay */}
-        <div className={`mobile-nav-overlay ${mobileMenuOpen ? 'open' : ''}`}>
-          <div className="mobile-nav-content">
-            <div className="mobile-nav-header">
-              <span className="brand-name">SUDHARSAN U</span>
-            </div>
-            
-            <nav className="mobile-nav-links">
-              {navItems.map((item, idx) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={(e) => handleNavClick(e, item.id)}
-                  className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
-                  style={{ animationDelay: `${idx * 0.05 + 0.1}s` }}
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight size={18} className="mobile-link-arrow" />
-                </a>
-              ))}
-            </nav>
-          </div>
+        {/* Mobile Backdrop Overlay (Tap Outside to Close) */}
+        {mobileMenuOpen && (
+          <div 
+            className="mobile-nav-backdrop" 
+            onClick={() => setMobileMenuOpen(false)} 
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Mobile Floating Dropdown Navigation Panel */}
+        <div className={`mobile-nav-dropdown ${mobileMenuOpen ? 'open' : ''}`} aria-hidden={!mobileMenuOpen}>
+          <nav className="mobile-nav-links" aria-label="Mobile Navigation Menu">
+            {navItems.map((item, idx) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={(e) => handleNavClick(e, item.id)}
+                className={`mobile-nav-link ${activeSection === item.id ? 'active' : ''}`}
+                style={{ animationDelay: `${idx * 0.03 + 0.05}s` }}
+              >
+                <span>{item.label}</span>
+                <ArrowUpRight size={16} className="mobile-link-arrow" />
+              </a>
+            ))}
+          </nav>
         </div>
 
       </div>
