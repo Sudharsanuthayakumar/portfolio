@@ -103,9 +103,12 @@ const ExperienceSection = () => {
 
                   <div className="timeline-card-header">
                     <div>
-                      <div className="timeline-duration-badge">
-                        <Calendar size={13} />
-                        <span>{exp.duration}</span>
+                      <div className="timeline-duration-row">
+                        <div className="timeline-duration-badge">
+                          <Calendar size={13} />
+                          <span>{exp.duration}</span>
+                        </div>
+                        <span className="timeline-mobile-year-badge">{exp.year}</span>
                       </div>
 
                       <h3 className="timeline-role font-display">{exp.role}</h3>

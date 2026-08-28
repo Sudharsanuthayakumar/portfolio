@@ -3,7 +3,7 @@ import { Award, RotateCw } from 'lucide-react';
 
 const ProjectsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [flippedCards, setFlippedCards] = useState({});
+  const [activeFlippedCard, setActiveFlippedCard] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -29,10 +29,7 @@ const ProjectsSection = () => {
   }, []);
 
   const handleCardClick = (id) => {
-    setFlippedCards((prev) => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
+    setActiveFlippedCard((prevId) => (prevId === id ? null : id));
   };
 
   const handleMouseMove = (e) => {
@@ -124,7 +121,7 @@ const ProjectsSection = () => {
         {/* 2-Column Equal-Sized 3D Flip Card Grid */}
         <div className={`projects-grid-2col ${isVisible ? 'animate-in' : ''}`}>
           {projectsData.map((project) => {
-            const isTouchFlipped = !!flippedCards[project.id];
+            const isTouchFlipped = activeFlippedCard === project.id;
 
             return (
               <div

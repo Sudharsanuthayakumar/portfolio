@@ -12,7 +12,7 @@ import {
 
 const SkillsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [flippedCards, setFlippedCards] = useState({});
+  const [activeFlippedCard, setActiveFlippedCard] = useState(null);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -38,10 +38,7 @@ const SkillsSection = () => {
   }, []);
 
   const handleCardClick = (id) => {
-    setFlippedCards((prev) => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
+    setActiveFlippedCard((prevId) => (prevId === id ? null : id));
   };
 
   const handleMouseMove = (e) => {
@@ -132,7 +129,7 @@ const SkillsSection = () => {
         <div className={`skills-wall-grid ${isVisible ? 'animate-in' : ''}`}>
           {skillGroups.map((group, index) => {
             const isOdd = index % 2 === 0;
-            const isTouchFlipped = !!flippedCards[group.id];
+            const isTouchFlipped = activeFlippedCard === group.id;
             const IconComponent = group.icon;
 
             return (
