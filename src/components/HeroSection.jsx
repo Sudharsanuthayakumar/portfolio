@@ -40,8 +40,8 @@ const HeroSection = () => {
   const techBadges = [
     { label: 'Python', posClass: 'badge-pos-1' },
     { label: 'AI', posClass: 'badge-pos-2' },
-    { label: 'Machine Learning', posClass: 'badge-pos-3' },
-    { label: 'Computer Vision', posClass: 'badge-pos-4' },
+    { label: 'Machine Learning', mobileLabel: 'ML', posClass: 'badge-pos-3' },
+    { label: 'Computer Vision', mobileLabel: 'CV', posClass: 'badge-pos-4' },
     { label: 'IoT', posClass: 'badge-pos-5' },
     { label: 'Data Science', posClass: 'badge-pos-6' },
   ];
@@ -137,7 +137,14 @@ const HeroSection = () => {
                   style={{ animationDelay: `${0.6 + index * 0.12}s` }}
                 >
                   <span className="badge-dot"></span>
-                  <span>{badge.label}</span>
+                  {badge.mobileLabel ? (
+                    <>
+                      <span className="badge-text-desktop">{badge.label}</span>
+                      <span className="badge-text-mobile">{badge.mobileLabel}</span>
+                    </>
+                  ) : (
+                    <span>{badge.label}</span>
+                  )}
                 </div>
               ))}
 
