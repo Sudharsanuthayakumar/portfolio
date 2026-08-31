@@ -57,15 +57,15 @@ const HeroSection = () => {
 
             {/* Main Editorial Headline */}
             <h1 className="hero-headline animate-reveal-head">
-              <span className="hero-headline-line">I BUILD</span>
-              <span className="hero-headline-line">INTELLIGENT</span>
+              <span className="hero-headline-line">I BUILD INTELLIGENT</span>
               <span className="hero-headline-line hero-headline-accent">DATA-DRIVEN</span>
-              <span className="hero-headline-line">SOLUTIONS.</span>
+              <span className="hero-headline-line">SOLUTIONS WITH</span>
+              <span className="hero-headline-line">AI, DATA & IoT.</span>
             </h1>
 
             {/* Supporting Bio Text */}
             <p className="hero-supporting-text animate-slide-left">
-              “I build intelligent, data-driven solutions at the intersection of Data Science, Artificial Intelligence, Machine Learning, and IoT—transforming real-time data into practical, impactful applications.”
+              “I build intelligent, data-driven solutions at the intersection of Data Science, Artificial Intelligence, Machine Learning, Computer Vision, and IoT—transforming real-world data into practical, scalable applications.”
             </p>
 
             {/* CTA Action Buttons */}

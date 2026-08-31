@@ -44,9 +44,10 @@ const AboutSection = () => {
             {/* Main Editorial Statement */}
             <h2 className="about-main-statement animate-statement">
               <span className="about-statement-line">I’M SUDHARSAN U.</span>
-              <span className="about-statement-line">AN ASPIRING DATA SCIENTIST</span>
-              <span className="about-statement-line">WORKING AT THE INTERSECTION</span>
-              <span className="about-statement-line accent">OF AI, DATA, AND IOT.</span>
+              <span className="about-statement-line">AN ASPIRING DATA</span>
+              <span className="about-statement-line">SCIENTIST BUILDING</span>
+              <span className="about-statement-line">INTELLIGENT SYSTEMS</span>
+              <span className="about-statement-line accent">WITH AI, DATA & IoT.</span>
             </h2>
 
           </div>
@@ -56,15 +57,24 @@ const AboutSection = () => {
 
             <div className="about-body-content animate-body">
               <p className="about-paragraph">
-                “I’m an aspiring Data Scientist with a foundation in Data Science, Artificial Intelligence, Machine Learning, and IoT, currently pursuing my Bachelor’s degree in Electronics & Communication Engineering.”
+                <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
+                  01 — BACKGROUND
+                </span>
+                “I’m an aspiring Data Scientist with a strong foundation in Data Science, Artificial Intelligence, Machine Learning, and IoT, currently pursuing my Bachelor’s degree in Electronics & Communication Engineering.”
               </p>
 
               <p className="about-paragraph">
-                “My work focuses on building intelligent, data-driven solutions that connect real-time data, machine learning, and embedded systems to solve practical problems.”
+                <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
+                  02 — WHAT I BUILD
+                </span>
+                “My work focuses on developing intelligent, data-driven solutions that combine machine learning, computer vision, real-time data, and embedded systems to solve practical real-world challenges.”
               </p>
 
               <p className="about-paragraph">
-                “I’m continuously developing my skills through hands-on projects and professional training, with a strong interest in Data Science, Artificial Intelligence, Machine Learning, and real-world applications.”
+                <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
+                  03 — MY APPROACH
+                </span>
+                “I continuously strengthen my skills through hands-on projects, technical training, and experimentation, with a focus on building reliable AI-powered applications and intelligent systems.”
               </p>
             </div>
 
