@@ -52,6 +52,21 @@ const ProjectsSection = () => {
       tags: ['ESP32', 'Sensors', 'IoT', 'Cloud Integration', 'Real-Time Monitoring', 'Analytics']
     },
     {
+      id: 'ckd-prediction',
+      title: 'Chronic Kidney Disease (CKD) Prediction',
+      category: 'MACHINE LEARNING / HEALTHCARE AI',
+      accentColor: '#0284C7',
+      accentRgb: '2, 132, 199',
+      description: 'A machine learning project focused on predicting the presence or absence of chronic kidney disease using a classification approach.',
+      keyDetails: [
+        'Explored data preprocessing and preparation for machine learning.',
+        'Worked with model training and classification-based prediction.',
+        'Applied machine learning concepts to a healthcare-related problem.',
+        'Explored how data-driven predictions can support healthcare applications.'
+      ],
+      tags: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning']
+    },
+    {
       id: 'traffic-ai',
       title: 'AI-Driven Intelligent Traffic Management, Vehicle Theft Detection & Emergency Green Corridor System for Smart Cities',
       category: 'COMPUTER VISION / DEEP LEARNING / SMART CITIES',
@@ -102,21 +117,6 @@ const ProjectsSection = () => {
       description: 'An ultrasonic sensor and Arduino-based assistive navigation system designed to detect low-level and high-level obstacles and deliver real-time haptic/audio warnings.',
       tags: ['Arduino', 'Ultrasonic Sensors', 'Assistive Tech', 'Real-Time Haptic Alerts']
     },
-    {
-      id: 'ckd-prediction',
-      title: 'Chronic Kidney Disease (CKD) Prediction',
-      category: 'MACHINE LEARNING / HEALTHCARE AI',
-      accentColor: '#0284C7',
-      accentRgb: '2, 132, 199',
-      description: 'A machine learning project focused on predicting the presence or absence of chronic kidney disease using a classification approach.',
-      keyDetails: [
-        'Explored data preprocessing and preparation for machine learning.',
-        'Worked with model training and classification-based prediction.',
-        'Applied machine learning concepts to a healthcare-related problem.',
-        'Explored how data-driven predictions can support healthcare applications.'
-      ],
-      tags: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning']
-    }
   ];
 
   return (
