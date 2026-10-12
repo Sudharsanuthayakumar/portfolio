@@ -44,10 +44,9 @@ const AboutSection = () => {
             {/* Main Editorial Statement */}
             <h2 className="about-main-statement animate-statement">
               <span className="about-statement-line">I’M SUDHARSAN U.</span>
-              <span className="about-statement-line">AN ASPIRING DATA</span>
-              <span className="about-statement-line">SCIENTIST BUILDING</span>
-              <span className="about-statement-line">INTELLIGENT SYSTEMS</span>
-              <span className="about-statement-line accent">WITH AI, DATA & IoT.</span>
+              <span className="about-statement-line">AN ASPIRING</span>
+              <span className="about-statement-line accent">AI, DATA SCIENCE</span>
+              <span className="about-statement-line accent">&amp; IoT ENGINEER.</span>
             </h2>
 
           </div>
@@ -60,21 +59,21 @@ const AboutSection = () => {
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   01 — BACKGROUND
                 </span>
-                “I’m an aspiring Data Scientist with a strong foundation in Data Science, Artificial Intelligence, Machine Learning, and IoT, currently pursuing my Bachelor’s degree in Electronics & Communication Engineering.”
+                “I’m an aspiring AI, Data Science &amp; IoT Engineer currently pursuing a Bachelor’s degree in Electronics &amp; Communication Engineering. I’m developing my expertise in data analysis, machine learning, artificial intelligence, and connected systems.”
               </p>
 
               <p className="about-paragraph">
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   02 — WHAT I BUILD
                 </span>
-                “My work focuses on developing intelligent, data-driven solutions that combine machine learning, computer vision, real-time data, and embedded systems to solve practical real-world challenges.”
+                “I develop intelligent, data-driven solutions that combine machine learning, computer vision, real-time data, and IoT technologies to address practical real-world challenges.”
               </p>
 
               <p className="about-paragraph">
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   03 — MY APPROACH
                 </span>
-                “I continuously strengthen my skills through hands-on projects, technical training, and experimentation, with a focus on building reliable AI-powered applications and intelligent systems.”
+                “I strengthen my technical skills through hands-on projects, continuous learning, and professional training. My goal is to build reliable, practical AI-powered solutions that turn data into meaningful insights and solutions.”
               </p>
             </div>
 

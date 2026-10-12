@@ -101,6 +101,21 @@ const ProjectsSection = () => {
       accentRgb: '5, 150, 105',
       description: 'An ultrasonic sensor and Arduino-based assistive navigation system designed to detect low-level and high-level obstacles and deliver real-time haptic/audio warnings.',
       tags: ['Arduino', 'Ultrasonic Sensors', 'Assistive Tech', 'Real-Time Haptic Alerts']
+    },
+    {
+      id: 'ckd-prediction',
+      title: 'Chronic Kidney Disease (CKD) Prediction',
+      category: 'MACHINE LEARNING / HEALTHCARE AI',
+      accentColor: '#0284C7',
+      accentRgb: '2, 132, 199',
+      description: 'A machine learning project focused on predicting the presence or absence of chronic kidney disease using a classification approach.',
+      keyDetails: [
+        'Explored data preprocessing and preparation for machine learning.',
+        'Worked with model training and classification-based prediction.',
+        'Applied machine learning concepts to a healthcare-related problem.',
+        'Explored how data-driven predictions can support healthcare applications.'
+      ],
+      tags: ['Python', 'Pandas', 'Scikit-learn', 'Machine Learning']
     }
   ];
 
@@ -187,6 +202,19 @@ const ProjectsSection = () => {
                           <span key={tag} className="project-tag-pill">{tag}</span>
                         ))}
                       </div>
+
+                      {project.keyDetails && (
+                        <>
+                          <div className="back-section-label tech-label" style={{ color: project.accentColor }}>
+                            KEY DETAILS
+                          </div>
+                          <ul className="back-key-details">
+                            {project.keyDetails.map((detail, idx) => (
+                              <li key={idx} className="back-key-detail-item">{detail}</li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
 
                       {project.recognition && (
                         <div className="back-edii-badge" style={{ borderColor: `rgba(${project.accentRgb}, 0.25)`, backgroundColor: `rgba(${project.accentRgb}, 0.05)` }}>
