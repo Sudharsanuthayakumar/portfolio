@@ -85,6 +85,11 @@ function App() {
   return (
     <ReactLenis root options={LENIS_OPTIONS}>
       <div className="portfolio-app" style={{ position: 'relative', zIndex: 1 }}>
+        {/* Keyboard Accessibility Skip Link */}
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
+
         {/* Global AI & Data Science Background Visual System */}
         <GlobalBackground activeSection={activeSection} />
 
@@ -104,7 +109,7 @@ function App() {
         <Navbar activeSection={activeSection} />
 
         {/* Main Single Page Sections */}
-        <main style={{ position: 'relative', zIndex: 1 }}>
+        <main id="main-content" style={{ position: 'relative', zIndex: 1 }}>
           <HeroSection />
           <Suspense fallback={null}>
             <AboutSection />

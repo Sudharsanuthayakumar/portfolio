@@ -58,7 +58,7 @@ const Footer = () => {
               <a
                 href="https://linkedin.com/in/sudharsanuthayakumar963"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="footer-text-link"
               >
                 <span>LINKEDIN</span>
@@ -68,7 +68,7 @@ const Footer = () => {
               <a
                 href="https://github.com/Sudharsanuthayakumar"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="footer-text-link"
               >
                 <span>GITHUB</span>

@@ -1,13 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Mail, Phone, MapPin, Send, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { Mail, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
 const ContactSection = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [formSubmitted, setFormSubmitted] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const sectionRef = useRef(null);
-  const timerRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -27,29 +24,8 @@ const ContactSection = () => {
 
     return () => {
       observer.disconnect();
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
     };
   }, []);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-
-    // Construct mailto URL fallback to ensure genuine message delivery without server pretense
-    const mailtoSubject = encodeURIComponent(formData.subject || `Inquiry from ${formData.name}`);
-    const mailtoBody = encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`);
-    const mailtoUrl = `mailto:sudharsanuthayakumar963@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`;
-
-    window.location.href = mailtoUrl;
-
-    setFormSubmitted(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => {
-      setFormSubmitted(false);
-      setFormData({ name: '', email: '', subject: '', message: '' });
-    }, 6000);
-  };
 
   return (
     <section id="contact" ref={sectionRef} className="section-padding contact-section">
@@ -60,10 +36,10 @@ const ContactSection = () => {
           <span className="text-label">CONTACT</span>
         </div>
 
-        {/* Closing Statement & Intro Grid */}
+        {/* Two-Column Contact Grid */}
         <div className="contact-main-grid">
 
-          {/* Left Column: Large Closing Statement */}
+          {/* Left Column: Closing Statement & Direct Contact Details */}
           <div className={`contact-statement-col ${isVisible ? 'animate-in' : ''}`}>
             <h2 className="contact-headline font-display">
               LET'S BUILD<br />
@@ -119,7 +95,7 @@ const ContactSection = () => {
               <a
                 href="https://linkedin.com/in/sudharsanuthayakumar963"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-secondary social-btn"
               >
                 <LinkedinIcon size={16} />
@@ -130,7 +106,7 @@ const ContactSection = () => {
               <a
                 href="https://github.com/Sudharsanuthayakumar"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="btn btn-secondary social-btn"
               >
                 <GithubIcon size={16} />
@@ -141,91 +117,23 @@ const ContactSection = () => {
 
           </div>
 
-          {/* Right Column: Premium Contact Form */}
-          <div className={`contact-form-col ${isVisible ? 'animate-in' : ''}`}>
-
-            <div className="contact-form-card">
-
-              <div className="form-card-header">
-                <h3 className="form-title font-display">SEND A DIRECT MESSAGE</h3>
-                <p className="form-subtitle">Have an opportunity, project idea, or collaboration in mind? Send me a message.</p>
-              </div>
-
-              {formSubmitted ? (
-                <div className="form-success-box">
-                  <CheckCircle2 size={36} color="var(--accent-cobalt)" />
-                  <h4 className="success-title font-display">MAIL CLIENT LAUNCHED</h4>
-                  <p className="success-desc">
-                    Your message draft has been dispatched to your email application. Sudharsan will respond to your email promptly.
-                  </p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="editorial-contact-form">
-
-                  <div className="form-row-2col">
-                    <div className="form-group">
-                      <label className="form-label" htmlFor="contact-name">YOUR NAME</label>
-                      <input
-                        id="contact-name"
-                        type="text"
-                        required
-                        placeholder="Your name"
-                        value={formData.name}
-                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="form-input"
-                      />
-                    </div>
-
-                    <div className="form-group">
-                      <label className="form-label" htmlFor="contact-email">EMAIL ADDRESS</label>
-                      <input
-                        id="contact-email"
-                        type="email"
-                        required
-                        placeholder="your.email@example.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="form-input"
-                      />
-                    </div>
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="contact-subject">SUBJECT</label>
-                    <input
-                      id="contact-subject"
-                      type="text"
-                      required
-                      placeholder="Project, internship, collaboration, or opportunity"
-                      value={formData.subject}
-                      onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                      className="form-input"
-                    />
-                  </div>
-
-                  <div className="form-group">
-                    <label className="form-label" htmlFor="contact-message">MESSAGE</label>
-                    <textarea
-                      id="contact-message"
-                      rows={5}
-                      required
-                      placeholder="Tell me about your idea or opportunity..."
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="form-input form-textarea"
-                    />
-                  </div>
-
-                  <button type="submit" className="btn btn-cobalt submit-btn">
-                    <Send size={16} />
-                    <span>SEND MESSAGE</span>
-                  </button>
-
-                </form>
-              )}
-
+          {/* Right Column: 3D Blue Glass Paper Plane Visual */}
+          <div className={`contact-visual-col ${isVisible ? 'animate-in' : ''}`}>
+            <div className="contact-plane-stage">
+              <div className="contact-plane-glow" aria-hidden="true" />
+              <picture className="contact-plane-picture">
+                <source srcSet="/contact-paper-plane.webp" type="image/webp" />
+                <img
+                  src="/contact-paper-plane.png"
+                  alt="3D blue transparent glass paper plane"
+                  width={958}
+                  height={694}
+                  decoding="async"
+                  className="contact-plane-img"
+                />
+              </picture>
+              <div className="contact-plane-shadow" aria-hidden="true" />
             </div>
-
           </div>
 
         </div>
@@ -236,4 +144,3 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
-

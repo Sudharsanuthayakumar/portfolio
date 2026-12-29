@@ -172,15 +172,18 @@ const HeroSection = () => {
               {/* Premium Editorial Portrait Frame (4:5 Aspect Ratio) */}
               <div className="hero-portrait-frame">
                 <div className="portrait-image-container">
-                  <img
-                    src="/profile.jpg"
-                    alt="Sudharsan U — AI & Machine Learning Engineer"
-                    width={768}
-                    height={1024}
-                    fetchPriority="high"
-                    decoding="async"
-                    className="portrait-img"
-                  />
+                  <picture style={{ display: 'block', width: '100%', height: '100%' }}>
+                    <source srcSet="/profile.webp" type="image/webp" />
+                    <img
+                      src="/profile.jpg"
+                      alt="Sudharsan U — AI & Machine Learning Engineer"
+                      width={768}
+                      height={1024}
+                      fetchPriority="high"
+                      decoding="async"
+                      className="portrait-img"
+                    />
+                  </picture>
                 </div>
               </div>
 
