@@ -48,7 +48,7 @@ const ContactSection = () => {
             </h2>
 
             <p className="contact-supporting-text">
-              Interested in Data Science, Artificial Intelligence, Machine Learning, IoT, Embedded Systems, or innovative engineering opportunities? Let's connect.
+              Passionate about applying Artificial Intelligence, Machine Learning, Deep Learning, and Computer Vision to develop intelligent solutions for real-world challenges. I'm open to exploring professional opportunities, connecting with industry experts, and collaborating on innovative projects.
             </p>
 
             {/* Direct Contact Cards */}
