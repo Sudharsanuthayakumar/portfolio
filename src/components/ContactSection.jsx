@@ -14,6 +14,7 @@ const ContactSection = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
@@ -25,9 +26,7 @@ const ContactSection = () => {
     }
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
       if (timerRef.current) {
         clearTimeout(timerRef.current);
       }

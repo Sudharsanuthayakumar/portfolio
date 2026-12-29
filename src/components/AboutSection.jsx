@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import AboutAIGraphic from './AboutAIGraphic';
 
 const AboutSection = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -9,6 +10,7 @@ const AboutSection = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
@@ -20,9 +22,7 @@ const AboutSection = () => {
     }
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
     };
   }, []);
 
@@ -44,10 +44,13 @@ const AboutSection = () => {
             {/* Main Editorial Statement */}
             <h2 className="about-main-statement animate-statement">
               <span className="about-statement-line">I’M SUDHARSAN U.</span>
-              <span className="about-statement-line">AN ASPIRING</span>
-              <span className="about-statement-line accent">AI, DATA SCIENCE</span>
-              <span className="about-statement-line accent">&amp; IoT ENGINEER.</span>
+              <span className="about-statement-line">AN</span>
+              <span className="about-statement-line accent">AI &amp; MACHINE</span>
+              <span className="about-statement-line accent">LEARNING ENGINEER.</span>
             </h2>
+
+            {/* Subtle 3D Abstract AI Neural Network Graphic */}
+            <AboutAIGraphic isVisible={isVisible} />
 
           </div>
 
@@ -59,21 +62,21 @@ const AboutSection = () => {
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   01 — BACKGROUND
                 </span>
-                “I’m an aspiring AI, Data Science &amp; IoT Engineer currently pursuing a Bachelor’s degree in Electronics &amp; Communication Engineering. I’m developing my expertise in data analysis, machine learning, artificial intelligence, and connected systems.”
+                I'm an AI &amp; Machine Learning Engineer with a strong foundation in Artificial Intelligence and Machine Learning. I have successfully completed an AI &amp; Machine Learning Engineer course and am currently pursuing a Bachelor's degree in Electronics &amp; Communication Engineering, expected to graduate in 2027. I continuously enhance my technical expertise through hands-on projects, practical implementation, and continuous learning.
               </p>
 
               <p className="about-paragraph">
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   02 — WHAT I BUILD
                 </span>
-                “I develop intelligent, data-driven solutions that combine machine learning, computer vision, real-time data, and IoT technologies to address practical real-world challenges.”
+                I develop intelligent solutions using Artificial Intelligence, Machine Learning, Deep Learning, and Computer Vision. My work focuses on applications such as image processing, object detection, predictive modelling, and intelligent automation. I also explore integrating AI technologies with IoT devices and sensor-based systems to create practical solutions for real-world challenges.
               </p>
 
               <p className="about-paragraph">
                 <span style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.1em', color: 'var(--text-main)', marginBottom: '0.4rem' }}>
                   03 — MY APPROACH
                 </span>
-                “I strengthen my technical skills through hands-on projects, continuous learning, and professional training. My goal is to build reliable, practical AI-powered solutions that turn data into meaningful insights and solutions.”
+                I believe in combining technical knowledge with practical implementation to solve real-world challenges. Through hands-on projects, continuous learning, and experimentation, I continuously strengthen my expertise in AI, Machine Learning, and related technologies. My goal is to transform innovative ideas into efficient, reliable, and meaningful technological solutions.
               </p>
             </div>
 

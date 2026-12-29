@@ -12,6 +12,7 @@ const Footer = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
@@ -23,9 +24,7 @@ const Footer = () => {
     }
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
     };
   }, []);
 
@@ -43,22 +42,22 @@ const Footer = () => {
   return (
     <footer ref={footerRef} className={`footer-minimal-container ${isVisible ? 'animate-in' : ''}`}>
       <div className="container">
-        
+
         <div className="footer-minimal-grid">
-          
+
           {/* Brand & Location Block */}
           <div className="footer-left-block">
             <h2 className="footer-minimal-name font-display">SUDHARSAN U</h2>
-            <div className="footer-minimal-tag">DATA SCIENCE × AI</div>
+            <div className="footer-minimal-tag">AI & MACHINE LEARNING ENGINEER</div>
             <div className="footer-minimal-location">Chennai, Tamil Nadu, India</div>
           </div>
 
           {/* Minimal Text Links */}
           <div className="footer-right-block">
             <div className="footer-text-links">
-              <a 
-                href="https://linkedin.com/in/sudharsanuthayakumar963" 
-                target="_blank" 
+              <a
+                href="https://linkedin.com/in/sudharsanuthayakumar963"
+                target="_blank"
                 rel="noreferrer"
                 className="footer-text-link"
               >
@@ -66,9 +65,9 @@ const Footer = () => {
                 <ArrowUpRight size={13} className="footer-link-icon" />
               </a>
 
-              <a 
-                href="https://github.com/Sudharsanuthayakumar" 
-                target="_blank" 
+              <a
+                href="https://github.com/Sudharsanuthayakumar"
+                target="_blank"
                 rel="noreferrer"
                 className="footer-text-link"
               >
@@ -76,7 +75,7 @@ const Footer = () => {
                 <ArrowUpRight size={13} className="footer-link-icon" />
               </a>
 
-              <a 
+              <a
                 href="mailto:sudharsanuthayakumar963@gmail.com"
                 className="footer-text-link"
               >
@@ -86,7 +85,7 @@ const Footer = () => {
             </div>
 
             <div className="footer-bottom-row">
-              <span className="footer-copyright">© 2026 SUDHARSAN U. ALL RIGHTS RESERVED.</span>
+              <span className="footer-copyright">© 2027 SUDHARSAN U. ALL RIGHTS RESERVED.</span>
               <button onClick={scrollToTop} className="footer-top-link" aria-label="Scroll to top">
                 <span>TOP</span>
                 <ArrowUp size={12} className="footer-top-icon" />

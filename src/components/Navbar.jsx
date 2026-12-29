@@ -1,6 +1,16 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useLenis } from 'lenis/react';
 import { Menu, X, ArrowUpRight } from 'lucide-react';
+
+const NAV_ITEMS = [
+  { id: 'about', label: 'ABOUT' },
+  { id: 'skills', label: 'SKILLS' },
+  { id: 'projects', label: 'PROJECTS' },
+  { id: 'experience', label: 'EXPERIENCE' },
+  { id: 'education', label: 'EDUCATION' },
+  { id: 'resume', label: 'RESUME' },
+  { id: 'contact', label: 'CONTACT' },
+];
 
 const Navbar = ({ activeSection }) => {
   const [scrolled, setScrolled] = useState(false);
@@ -26,17 +36,7 @@ const Navbar = ({ activeSection }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navItems = [
-    { id: 'about', label: 'ABOUT' },
-    { id: 'skills', label: 'SKILLS' },
-    { id: 'projects', label: 'PROJECTS' },
-    { id: 'experience', label: 'EXPERIENCE' },
-    { id: 'education', label: 'EDUCATION' },
-    { id: 'resume', label: 'RESUME' },
-    { id: 'contact', label: 'CONTACT' },
-  ];
-
-  const handleNavClick = (e, targetId) => {
+  const handleNavClick = useCallback((e, targetId) => {
     e.preventDefault();
     setMobileMenuOpen(false);
 
@@ -57,7 +57,7 @@ const Navbar = ({ activeSection }) => {
         target.scrollIntoView({ behavior: 'smooth' });
       }
     }
-  };
+  }, [lenis]);
 
   return (
     <header className={`navbar-header ${scrolled ? 'scrolled' : ''}`}>
@@ -76,7 +76,7 @@ const Navbar = ({ activeSection }) => {
         {/* Right Navigation Links - Desktop */}
         <nav className="desktop-nav" aria-label="Main Navigation">
           <ul className="nav-links-list">
-            {navItems.map((item) => (
+            {NAV_ITEMS.map((item) => (
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
@@ -112,7 +112,7 @@ const Navbar = ({ activeSection }) => {
         {/* Mobile Floating Dropdown Navigation Panel */}
         <div className={`mobile-nav-dropdown ${mobileMenuOpen ? 'open' : ''}`} aria-hidden={!mobileMenuOpen}>
           <nav className="mobile-nav-links" aria-label="Mobile Navigation Menu">
-            {navItems.map((item, idx) => (
+            {NAV_ITEMS.map((item, idx) => (
               <a
                 key={item.id}
                 href={`#${item.id}`}
@@ -132,5 +132,5 @@ const Navbar = ({ activeSection }) => {
   );
 };
 
-export default Navbar;
+export default React.memo(Navbar);
 

@@ -10,6 +10,72 @@ import {
   RotateCw
 } from 'lucide-react';
 
+const SKILL_GROUPS = [
+  {
+    id: '01',
+    title: 'PROGRAMMING',
+    accentColor: '#2563EB',
+    accentRgb: '37, 99, 235',
+    icon: Code2,
+    preview: 'Python · Java · SQL',
+    skills: ['Python', 'SQL', 'Java (Basics)']
+  },
+  {
+    id: '02',
+    title: 'DATA & ANALYTICS',
+    accentColor: '#D97706',
+    accentRgb: '217, 119, 6',
+    icon: BarChart3,
+    preview: 'Power BI · Tableau · Dashboards',
+    skills: ['Power BI', 'Tableau', 'Advanced Excel', 'Dashboards', 'Real-Time Monitoring']
+  },
+  {
+    id: '03',
+    title: 'AI / MACHINE LEARNING',
+    accentColor: '#7C3AED',
+    accentRgb: '124, 58, 237',
+    icon: Brain,
+    preview: 'Computer Vision · Deep Learning · NLP',
+    skills: ['Computer Vision', 'Deep Learning', 'Regression', 'Classification', 'Clustering', 'NLP', 'OpenCV', 'CNN', 'Keras', 'TensorFlow', 'RNN']
+  },
+  {
+    id: '04',
+    title: 'DATA SCIENCE & DATABASES & BIG DATA',
+    accentColor: '#D97706',
+    accentRgb: '217, 119, 6',
+    icon: Database,
+    preview: 'NumPy · Pandas · MySQL · MongoDB',
+    skills: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'MySQL', 'MongoDB', 'PySpark']
+  },
+  {
+    id: '05',
+    title: 'DEVELOPMENT TOOLS & PLATFORMS',
+    accentColor: '#0284C7',
+    accentRgb: '2, 132, 199',
+    icon: Layers,
+    preview: 'Git · GitHub · React · Flask',
+    skills: ['Git', 'GitHub', 'React', 'Flask', 'PyCharm', 'Google Colab', 'Anaconda']
+  },
+  {
+    id: '06',
+    title: 'IOT & EMBEDDED SYSTEMS & ELECTRONICS',
+    accentColor: '#059669',
+    accentRgb: '5, 150, 105',
+    icon: Cpu,
+    preview: 'ESP32 · Sensors · Electronics',
+    skills: ['ESP32', 'Sensors', 'Cloud Integration', 'Advanced Electronics', 'Embedded Systems', 'PCB Design', 'PCB Assembly & Fabrication']
+  },
+  {
+    id: '07',
+    title: 'SOFT SKILLS',
+    accentColor: '#7C3AED',
+    accentRgb: '124, 58, 237',
+    icon: Sparkles,
+    preview: 'Communication · Creative Thinking',
+    skills: ['Communication', 'Time Management', 'Honesty', 'Creative Thinking']
+  }
+];
+
 const SkillsSection = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [activeFlippedCard, setActiveFlippedCard] = useState(null);
@@ -20,6 +86,7 @@ const SkillsSection = () => {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
+          observer.unobserve(entry.target);
         }
       },
       { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
@@ -31,9 +98,7 @@ const SkillsSection = () => {
     }
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.disconnect();
     };
   }, []);
 
@@ -49,72 +114,6 @@ const SkillsSection = () => {
     e.currentTarget.style.setProperty('--mouse-y', `${y}%`);
   };
 
-  const skillGroups = [
-    {
-      id: '01',
-      title: 'PROGRAMMING',
-      accentColor: '#2563EB',
-      accentRgb: '37, 99, 235',
-      icon: Code2,
-      preview: 'Python · Java · SQL',
-      skills: ['Python', 'Java (Basics)', 'SQL']
-    },
-    {
-      id: '02',
-      title: 'DATA & ANALYTICS',
-      accentColor: '#D97706',
-      accentRgb: '217, 119, 6',
-      icon: BarChart3,
-      preview: 'Power BI · Tableau · Dashboards',
-      skills: ['Power BI', 'Tableau', 'Advanced Excel', 'Dashboards', 'Real-Time Monitoring']
-    },
-    {
-      id: '03',
-      title: 'AI / MACHINE LEARNING',
-      accentColor: '#7C3AED',
-      accentRgb: '124, 58, 237',
-      icon: Brain,
-      preview: 'Computer Vision · Deep Learning · NLP',
-      skills: ['Computer Vision', 'Deep Learning', 'Regression', 'Classification', 'Clustering', 'NLP Basics']
-    },
-    {
-      id: '04',
-      title: 'DATA SCIENCE & DATABASES & BIG DATA',
-      accentColor: '#D97706',
-      accentRgb: '217, 119, 6',
-      icon: Database,
-      preview: 'NumPy · Pandas · MySQL · MongoDB',
-      skills: ['NumPy', 'Pandas', 'Matplotlib', 'Seaborn', 'MySQL', 'MongoDB', 'PySpark']
-    },
-    {
-      id: '05',
-      title: 'DEVELOPMENT TOOLS & PLATFORMS',
-      accentColor: '#0284C7',
-      accentRgb: '2, 132, 199',
-      icon: Layers,
-      preview: 'Git · GitHub · React · Flask',
-      skills: ['Git', 'GitHub', 'React', 'Flask', 'PyCharm', 'Google Colab', 'Anaconda']
-    },
-    {
-      id: '06',
-      title: 'IOT & EMBEDDED SYSTEMS & ELECTRONICS',
-      accentColor: '#059669',
-      accentRgb: '5, 150, 105',
-      icon: Cpu,
-      preview: 'ESP32 · Sensors · MQTT · Electronics',
-      skills: ['ESP32', 'Sensors', 'MQTT', 'Cloud Integration', 'Advanced Electronics', 'Embedded Systems', 'PCB Design', 'PCB Assembly & Fabrication']
-    },
-    {
-      id: '07',
-      title: 'SOFT SKILLS',
-      accentColor: '#7C3AED',
-      accentRgb: '124, 58, 237',
-      icon: Sparkles,
-      preview: 'Communication · Creative Thinking',
-      skills: ['Communication', 'Time Management', 'Honesty', 'Creative Thinking']
-    }
-  ];
-
   return (
     <section id="skills" ref={sectionRef} className="section-padding border-bottom skills-section">
       <div className="container">
@@ -127,7 +126,7 @@ const SkillsSection = () => {
 
         {/* 3D Interactive Flip Skill Cards Grid */}
         <div className={`skills-wall-grid ${isVisible ? 'animate-in' : ''}`}>
-          {skillGroups.map((group, index) => {
+          {SKILL_GROUPS.map((group, index) => {
             const isOdd = index % 2 === 0;
             const isTouchFlipped = activeFlippedCard === group.id;
             const IconComponent = group.icon;

@@ -3,6 +3,15 @@ import { useLenis } from 'lenis/react';
 import { ArrowDown, Mail, Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 
+const TECH_BADGES = [
+  { label: 'Python', posClass: 'badge-pos-1' },
+  { label: 'Artificial Intelligence', mobileLabel: 'AI', posClass: 'badge-pos-2' },
+  { label: 'Machine Learning', mobileLabel: 'ML', posClass: 'badge-pos-3' },
+  { label: 'Deep Learning', mobileLabel: 'DL', posClass: 'badge-pos-4' },
+  { label: 'Computer Vision', mobileLabel: 'CV', posClass: 'badge-pos-5' },
+  { label: 'OpenCV', posClass: 'badge-pos-6' },
+];
+
 const HeroSection = () => {
   const visualRef = useRef(null);
   const lenis = useLenis();
@@ -37,15 +46,6 @@ const HeroSection = () => {
     }
   };
 
-  const techBadges = [
-    { label: 'Python', posClass: 'badge-pos-1' },
-    { label: 'AI', posClass: 'badge-pos-2' },
-    { label: 'Machine Learning', mobileLabel: 'ML', posClass: 'badge-pos-3' },
-    { label: 'Computer Vision', mobileLabel: 'CV', posClass: 'badge-pos-4' },
-    { label: 'IoT', posClass: 'badge-pos-5' },
-    { label: 'Data Science', posClass: 'badge-pos-6' },
-  ];
-
   return (
     <section id="hero" className="hero-section border-bottom">
       <div className="container hero-container">
@@ -55,17 +55,32 @@ const HeroSection = () => {
           {/* Left Column: Editorial Headline & Content */}
           <div className="hero-content-col">
 
+            {/* Professional Title Eyebrow */}
+            <div className="hero-eyebrow animate-fade-up">
+              <span className="text-label eyebrow-accent">AI &amp; MACHINE LEARNING ENGINEER</span>
+            </div>
+
             {/* Main Editorial Headline */}
             <h1 className="hero-headline animate-reveal-head">
               <span className="hero-headline-line">I BUILD INTELLIGENT</span>
-              <span className="hero-headline-line hero-headline-accent">DATA-DRIVEN</span>
-              <span className="hero-headline-line">SOLUTIONS WITH</span>
-              <span className="hero-headline-line">AI, DATA & IoT.</span>
+              <span className="hero-headline-line hero-headline-accent">AI-POWERED SOLUTIONS</span>
+              <span className="hero-headline-line">USING MACHINE LEARNING.</span>
             </h1>
+
+            {/* Specializations Line */}
+            <p className="hero-specializations animate-slide-left">
+              <span className="hero-spec-item">Artificial Intelligence</span>
+              <span className="hero-spec-sep" aria-hidden="true">|</span>
+              <span className="hero-spec-item">Machine Learning</span>
+              <span className="hero-spec-sep" aria-hidden="true">|</span>
+              <span className="hero-spec-item">Deep Learning</span>
+              <span className="hero-spec-sep" aria-hidden="true">|</span>
+              <span className="hero-spec-item">Computer Vision</span>
+            </p>
 
             {/* Supporting Bio Text */}
             <p className="hero-supporting-text animate-slide-left">
-              “I build intelligent, data-driven solutions at the intersection of Data Science, Artificial Intelligence, Machine Learning, Computer Vision, and IoT—transforming real-world data into practical, scalable applications.”
+              I build intelligent AI-powered solutions using Artificial Intelligence, Machine Learning, Deep Learning, and Computer Vision — transforming complex data into practical, scalable applications.
             </p>
 
             {/* CTA Action Buttons */}
@@ -130,7 +145,7 @@ const HeroSection = () => {
             >
 
               {/* Floating Technical Labels Positioned Around Portrait */}
-              {techBadges.map((badge, index) => (
+              {TECH_BADGES.map((badge, index) => (
                 <div
                   key={badge.label}
                   className={`floating-tech-badge ${badge.posClass} animate-stagger-pill`}
@@ -159,7 +174,11 @@ const HeroSection = () => {
                 <div className="portrait-image-container">
                   <img
                     src="/profile.jpg"
-                    alt="Sudharsan U"
+                    alt="Sudharsan U — AI & Machine Learning Engineer"
+                    width={768}
+                    height={1024}
+                    fetchPriority="high"
+                    decoding="async"
                     className="portrait-img"
                   />
                 </div>
@@ -188,6 +207,6 @@ const HeroSection = () => {
   );
 };
 
-export default HeroSection;
+export default React.memo(HeroSection);
 
 

@@ -1,8 +1,26 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 const GlobalBackground = ({ activeSection = 'hero' }) => {
+  const [isPaused, setIsPaused] = useState(() =>
+    typeof document !== 'undefined' ? document.hidden : false
+  );
+
+  useEffect(() => {
+    const handleVisibilityChange = () => {
+      setIsPaused(document.hidden);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, []);
+
   return (
-    <div className={`global-bg-container section-${activeSection}`} aria-hidden="true">
+    <div
+      className={`global-bg-container section-${activeSection}${isPaused ? ' bg-paused' : ''}`}
+      aria-hidden="true"
+    >
       {/* 1. Base Subtle Radial Blue Lights */}
       <div className="bg-radial-light light-1" />
       <div className="bg-radial-light light-2" />
@@ -16,7 +34,6 @@ const GlobalBackground = ({ activeSection = 'hero' }) => {
 
       {/* 4. Abstract Vector Neural Connection Lines & Data Flow SVGs */}
       <svg className="bg-connection-svg" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="xMidYMid slice">
-        {/* Outer curved neural / signal paths */}
         <path
           d="M-100,200 C300,100 400,450 800,300 C1100,180 1350,380 1540,250"
           stroke="rgba(30, 64, 175, 0.065)"
@@ -44,7 +61,6 @@ const GlobalBackground = ({ activeSection = 'hero' }) => {
           className="bg-svg-path path-float-1"
         />
 
-        {/* Connection Nodes / Network Intersections */}
         <circle cx="300" cy="100" r="3" fill="rgba(30, 64, 175, 0.15)" className="node-pulse-1" />
         <circle cx="800" cy="300" r="2.5" fill="rgba(30, 64, 175, 0.12)" className="node-pulse-2" />
         <circle cx="1100" cy="180" r="3" fill="rgba(30, 64, 175, 0.14)" className="node-pulse-3" />
@@ -65,4 +81,4 @@ const GlobalBackground = ({ activeSection = 'hero' }) => {
   );
 };
 
-export default GlobalBackground;
+export default React.memo(GlobalBackground);
